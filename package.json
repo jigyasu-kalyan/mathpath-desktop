@@ -11,7 +11,8 @@
     "build": "vite build",
     "start": "vite build && electron .",
     "pack:dir": "vite build && electron-builder --dir",
-    "dist:mac": "vite build && electron-builder --mac"
+    "dist:mac": "vite build && electron-builder --mac",
+    "dist:lite": "bash scripts/build-lite-mac.sh"
   },
   "dependencies": {
     "firebase": "^11.6.0",

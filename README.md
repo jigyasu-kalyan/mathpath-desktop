@@ -18,9 +18,10 @@ npm install
 npm run dev
 ```
 
-## Build Production Bundle & macOS Executable
+## Build Production Bundle & Lightweight macOS Executable (< 1 MB)
 ```bash
 npm run build
-npm run dist:mac
+npm run dist:lite   # Builds native WKWebView MathPath.app, .dmg (416 KB), and .zip (233 KB)
 ```
+*(Or run `npm run dist:mac` if you specifically want the ~128 MB Electron Chromium bundle.)*
 Packaged output is created inside `release/`.
