@@ -1,0 +1,59 @@
+{
+  "name": "mathpath-desktop",
+  "version": "1.0.0",
+  "description": "MathPath — Community-Driven Personalized Mathematics Learning Roadmap Platform (Desktop)",
+  "main": "electron/main.cjs",
+  "author": "Jigyasu Kalyan",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "dev:web": "vite",
+    "build": "vite build",
+    "start": "vite build && electron .",
+    "pack:dir": "vite build && electron-builder --dir",
+    "dist:mac": "vite build && electron-builder --mac"
+  },
+  "dependencies": {
+    "firebase": "^11.6.0",
+    "lucide-react": "^0.487.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12",
+    "vite": "^6.2.5",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.jigyasukalyan.mathpath.desktop",
+    "productName": "MathPath",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.education",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}
